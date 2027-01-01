@@ -1,0 +1,39 @@
+name: Import Vela V001
+on:
+  push:
+    branches:
+      - import-v001
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify release archive and install exact Git tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          curl --fail --location --retry 30 --retry-all-errors --retry-delay 10 --retry-max-time 480 --output "$tmp/release.zip" https://github.com/BurningSpaceLemon/Velas-Welt/releases/download/v0.1.0-integration/Velas-Welt-V001-Release.zip
+          echo "87b08b4bd8481fcb4c546b09e2704d7b8094a51ba5cf1eab87093aa83c5a276b  $tmp/release.zip" | sha256sum -c
+          mkdir "$tmp/project"
+          unzip -q "$tmp/release.zip" -d "$tmp/project"
+          git fetch origin main
+          parent="$(git rev-parse FETCH_HEAD)"
+          expected="a39b03ef7202c8a4f225353eae4ebfbca805c107"
+          test "$parent" = "$expected"
+          export GIT_DIR="$(git rev-parse --absolute-git-dir)"
+          export GIT_WORK_TREE="$tmp/project"
+          export GIT_INDEX_FILE="$tmp/index"
+          cd "$tmp/project"
+          git -c core.autocrlf=false -c core.fileMode=false read-tree --empty
+          git -c core.autocrlf=false -c core.fileMode=false add -f -A -- .
+          tree="$(git write-tree)"
+          test "$tree" = "9146cb01b16cc7a8bc351eddc21a785146abd469"
+          commit="$(git -c user.name='Vela Build' -c user.email='noreply@localhost' commit-tree "$tree" -p "$parent" -m 'Velas Welt V001: Originaleditoren und gemeinsame Bibliothek')"
+          git push origin "$commit:refs/heads/main"
+          echo "Imported $commit tree $tree"
