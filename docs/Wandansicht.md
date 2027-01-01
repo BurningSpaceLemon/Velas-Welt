@@ -1,0 +1,7 @@
+# Welteditor V007 – Wandansicht und Wandanschlüsse
+- Vela-Test: jeweils nächster kameraseitiger Wandzug pro Rasterachse, unabhängig von der Dachautomatik. Sockelleisten bleiben stehen; obere Wandbänder werden ausgeblendet. Rückwände bleiben sichtbar.
+- Schaltfläche „Wände minimieren / zeigen“ in der Werkzeugleiste: manuelle Vorderwandansicht, auch ohne Testposition. Die Checkbox „Vorderwände bei Vela minimieren“ stellt den Automatikmodus wieder her; „Test aus“ beendet die automatische Testansicht.
+- Durchgehende Wandzüge werden anhand Baugruppe, Rasterachse, Flucht, Höhe und berührender Modulintervalle erkannt. Der gemeinsame Bodenschatten ist die konvexe Hülle aus Grundriss und Schattenversatz. Bei abgesenkten Wänden entfällt der hohe Wandwurf.
+- 72 zusätzliche Farb-/Tiefenatlas-Tracks: 38 Anschlussvarianten ohne eigenständige Studio-Schlagschatten und mit leicht überlappenden Außenkanten, 34 Sockelvarianten. Ein gezielter Farbfilter glättet schmale Pixelnähte an gleichfarbigen, bündigen Rasterstößen; Materialkontraste und Tiefenwerte bleiben erhalten. Normalansicht isolierter Wände unverändert. Geöffnete Türen behalten ihre ursprünglichen Gelenkframes.
+- Anschlüsse gelten für bündige lineare Module; Materialwechsel, Fenster, bewusst gesetzte Säulen und echte Lücken bleiben erkennbar. Grundriss, Objekt-ID, Kollisionsgeometrie, Maße und gespeicherte Welt bleiben unverändert.
+- Automatisierter Editor-Logiktest: `node tools/test_wall_view.cjs` im Repository-Stamm. Farb-/Tiefenframes geprüft. Live-Browsertest auf dem Zielgerät noch offen.
