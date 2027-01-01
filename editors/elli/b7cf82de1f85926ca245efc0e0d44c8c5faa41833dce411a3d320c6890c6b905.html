@@ -1,0 +1,505 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Elli · NPC-Testwelt V011</title><style>
+:root{color-scheme:light;--text:#253d35;--muted:#697a6d;--bg:#edf1e9;--panel:#fffdf9;--line:#dce4d8;--accent:#356451;--accent2:#dce9df;--warm:#aa795f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{appearance:none;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#fffdf9;color:var(--text);cursor:pointer}button:hover,select:hover{background:#e8f0e6}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6c907a;outline-offset:3px}button.primary{background:var(--accent);border-color:var(--accent);color:white;min-width:110px;font-weight:650}button[aria-pressed=true]:not(.primary){background:var(--accent2);border-color:#a1bcb0}button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1510px;margin:auto;padding:20px 24px 24px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0;font-weight:730;letter-spacing:-.036em}header p{font-size:13px;margin:5px 0 0;color:var(--muted)}.mode-label{font-size:13px;color:var(--muted);border-left:1px solid #c9d3c7;padding-left:16px;text-align:right}.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.view-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:12px;flex-wrap:wrap}.view-title{font-weight:680;line-height:1.15}.view-detail{color:var(--muted);font-size:12px;margin-top:3px}.view-tools{display:flex;gap:5px;flex-wrap:wrap}.view-tools button{min-height:34px;padding:6px 10px;font-size:13px}.stage{position:relative;background:#dfe8df;aspect-ratio:1160/720;overflow:hidden;border-block:1px solid var(--line)}canvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y}.load{position:absolute;inset:0;display:grid;place-content:center;background:#e6ede3;text-align:center;padding:24px;color:var(--muted);z-index:3}.load[hidden]{display:none}.scene-label{position:absolute;left:14px;top:13px;pointer-events:none;background:rgba(255,253,249,.93);border:1px solid #d5e0d4;border-radius:9px;padding:8px 11px;max-width:70%;box-shadow:0 3px 12px #203b3210;line-height:1.3}.scene-label strong{display:block;font-size:14px}.scene-label small{color:var(--muted);font-size:12px}.stage .map-key{position:absolute;bottom:10px;left:10px;font-size:10px;color:#516c5e;background:#f8fbf2da;padding:3px 6px;border-radius:5px}.transport{padding:12px 15px 15px}.seekline{display:flex;align-items:center;gap:12px}.seekline input{accent-color:var(--accent);flex:1;min-width:0;margin:5px 0}.time{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;color:var(--muted)}.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.controls .small{min-width:42px;padding:8px 11px}.select-wrap{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-left:auto}.select-wrap select{padding:7px 25px 7px 9px;background:#fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23587061' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center no-repeat}
+.sidebar{display:grid;gap:13px}.section-title{font-size:14px;margin:0;padding:14px 14px 9px;font-weight:700}.chapters{padding:0 8px 9px;display:grid;gap:3px}.chap{display:flex;text-align:left;align-items:center;justify-content:space-between;width:100%;border:1px solid transparent;min-height:41px;border-radius:7px;padding:9px 10px;background:transparent;font-size:13px;gap:8px}.chap small{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.chap.current{background:#e3ede3;border-color:#c5d8cb;font-weight:680}.chap.done{color:#809084}.info{padding:0 14px 14px;display:grid;gap:7px;font-size:13px}.info dt{margin:0;color:var(--muted)}.info dd{margin:0;font-weight:600;text-align:right}.info div{display:flex;justify-content:space-between;align-items:baseline;gap:9px;border-bottom:1px solid #edf0e9;padding-bottom:7px}.info div:last-child{border:0;padding-bottom:0}.note{font-size:12px;color:var(--muted);padding:0 14px 13px;margin:0}.toggles{display:flex;gap:6px;padding:0 14px 14px;flex-wrap:wrap}.toggles button{font-size:12px;min-height:33px;padding:6px 9px}.foot{margin-top:12px;font-size:12px;color:var(--muted)}.caption{color:var(--muted);font-size:12px;margin:0;max-width:600px}
+@media(max-width:980px){.wrap{padding:14px}.layout{grid-template-columns:minmax(0,1fr) 244px}.stage{aspect-ratio:1.45}.select-wrap{margin-left:0}}
+@media(max-width:740px){.wrap{padding:10px 10px 18px}.layout{grid-template-columns:1fr;gap:10px}header{margin-bottom:10px;padding:4px 2px}.mode-label{display:none}.stage{aspect-ratio:1.25}.view-head{padding:10px 12px}.transport{padding:10px 11px 12px}.sidebar{grid-template-columns:1fr}.scene-label{left:8px;top:8px;max-width:85%;padding:6px 8px}.scene-label strong{font-size:12px}.scene-label small{font-size:11px}.view-tools button{min-height:36px}.section-title{padding-top:12px}.chapters{display:grid;grid-template-columns:1fr 1fr}.chap{font-size:12px}.controls .primary{min-width:96px}.select-wrap{margin-left:0}.foot{padding:0 3px}.info{grid-template-columns:1fr 1fr}.info div{flex-direction:column;gap:2px}.info dd{text-align:left}}
+
+.needs{display:grid;gap:12px;padding:0 14px 14px}.need-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;gap:10px}.bar{height:7px;background:#e8ede7;border-radius:20px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:#789a80;border-radius:20px;transition:width .2s}.score-list{padding:0 14px 12px;display:grid;gap:5px}.score{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;padding:5px 7px;border-radius:6px;color:var(--muted)}.score:first-child{background:#e8efe6;color:var(--text);font-weight:650}.clock{font-variant-numeric:tabular-nums;font-weight:750;font-size:19px;color:#294c3c}.control-block{display:grid;gap:8px;padding:0 14px 14px}.control-block .buttons{display:flex;flex-wrap:wrap;gap:6px}.control-block button{min-height:36px;font-size:12.5px;padding:6px 9px}.control-block label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.control-block input{accent-color:var(--accent)}.events{list-style:none;padding:0 14px 12px;margin:0;display:grid;gap:8px}.events li{display:grid;grid-template-columns:42px 1fr;gap:7px;font-size:12px;line-height:1.35}.events time{color:var(--muted);font-variant-numeric:tabular-nums}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.statusline{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.label-small{font-size:12px;color:var(--muted)}.stage{cursor:default}.seedinput{width:85px;min-height:35px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--text);background:var(--panel)}.scene-label{max-width:80%}.layout{grid-template-columns:minmax(0,1fr) 300px}.transport{padding-top:10px}.section-title{padding-bottom:10px}.metrics{display:flex;gap:12px;flex-wrap:wrap;padding:6px 0 0;color:var(--muted);font-size:12px}.metrics span strong{font-weight:650;color:var(--text)}@media(max-width:740px){.layout{grid-template-columns:1fr}.subgrid{grid-template-columns:1fr}.scene-label{max-width:86%}.sidebar{grid-template-columns:1fr}.control-block button{min-height:40px}.stage{aspect-ratio:1.32}.clock{font-size:17px}}</style></head>
+<body><div class="wrap"><header><div><h1>Elli · NPC-Testwelt</h1><p>V011 · Ein eigener Alltag in Velas Welt</p></div><div class="mode-label">Offline · Utility-AI<br>Originalanimationen V010</div></header>
+<div class="layout"><div>
+<main class="panel"><div class="view-head"><div><div class="clock" id="clock">09:00 · Tag 1</div><div class="view-detail" id="place">Wohnzimmer</div></div><div class="view-tools"><button id="overview" aria-pressed="true">Übersicht</button><button id="follow" aria-pressed="false">Elli folgen</button><button id="zoomOut" aria-label="Verkleinern">−</button><button id="zoomIn" aria-label="Vergrößern">+</button></div></div>
+<div class="stage"><canvas id="world" width="1160" height="720" aria-label="Isometrische Testwelt mit Elli und Vela"></canvas><div class="load" id="loading">Elli und Vela werden geladen …</div><div class="scene-label"><strong id="action">Eingerollt schlafen</strong><small id="goal">Morgens auf dem Sofa</small></div><div class="map-key" id="viewKey">Ganze Testwelt</div></div>
+<div class="transport"><div class="controls"><button class="primary" id="play">Ⅱ Pause</button><button id="reset">Neu starten</button><button id="route" aria-pressed="false">Wege</button><button id="debug" aria-pressed="false">Anker</button><label class="select-wrap">Tempo <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div><div class="metrics"><span>Tür: <strong id="doorState">geschlossen</strong></span><span>Vela: <strong id="velaState">aktiv</strong></span><span>Zeitfaktor: 1 s = 2 Weltminuten</span></div></div></main>
+<div class="subgrid"><section class="panel"><h2 class="section-title">Velas Alltag</h2><div class="control-block"><label><input id="auto" type="checkbox" checked> Vela im automatischen Testalltag</label><label><input id="respond" type="checkbox" checked> Automatisch auf Anstupsen reagieren</label><div class="buttons"><button data-command="kneel">Hinhocken / streicheln</button><button data-command="stand">Aufstehen / weiterarbeiten</button><button data-command="doorwait">Zur Tür gehen</button><button data-command="door">Tür öffnen / schließen</button><button data-command="out">In den Garten</button><button data-command="in">Ins Haus</button></div><p class="caption">Ein manueller Auftrag pausiert nur Velas automatische Testaufgaben. Elli bleibt eigenständig.</p></div></section>
+<section class="panel"><h2 class="section-title">Testbedingungen</h2><div class="control-block"><div class="buttons"><button id="day">Morgen · 09:00</button><button id="night">Nacht · 22:30</button></div><div class="buttons"><button data-need="rest">Müde</button><button data-need="curiosity">Neugierig</button><button data-need="contact">Kontaktwunsch</button><button data-need="play">Verspielt</button></div><label>Startwert <input class="seedinput" id="seed" type="number" min="1" max="4294967295" value="42"></label><p class="caption">Die Impulse verändern Bedürfnisse, nicht direkt die Aktion. Elli entscheidet am nächsten sicheren Animationsübergang.</p></div></section></div></div>
+<aside class="sidebar"><section class="panel"><h2 class="section-title">Ellis Bedürfnisse</h2><div class="needs" id="needs"></div><p class="note">Hohe Werte bedeuten ein stärkeres Bedürfnis. Schlaf und Aktivitäten senken die jeweiligen Werte.</p></section>
+<section class="panel"><h2 class="section-title">Letzte Entscheidung</h2><div class="score-list" id="scores"></div><p class="note" id="why">Die nächste Entscheidung folgt an einem sicheren Übergang.</p></section>
+<section class="panel"><h2 class="section-title">Was gerade passiert</h2><ul class="events" id="events"></ul></section></aside>
+</div><p class="foot">V011 · Eigenständiger, regelbasierter NPC. Keine Sprachmodell-Aufrufe, keine Netzverbindung. Gehen, Sprünge, Kurven und Animationen aus V010.</p></div>
+<script type="text/vela">const ASSETS=window.__velaData[0];
+const META=window.__velaData[1];
+
+/* V011: autonomous low-frequency simulation; unchanged V010 animation data. */
+const mod=(n,m)=>((n%m)+m)%m, clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),
+  lerp=(a,b,t)=>a+(b-a)*t, ease=t=>{t=clamp(t);return t*t*(3-2*t)},
+  vec=h=>[Math.cos(h*Math.PI/180),Math.sin(h*Math.PI/180)];
+const PLATFORMS=[
+ {id:'sofa',name:'Sofa',x1:19,x2:95,y1:120,y2:251,z:35},
+ {id:'bench',name:'Gartenbank',x1:670,x2:755,y1:125,y2:245,z:35},
+ {id:'box',name:'Holzpodest',x1:844,x2:928,y1:115,y2:200,z:35}
+];
+const DOOR={x:480,y1:130,y2:240};
+function sample(a,u){
+ const arr=a.samples,n=a.frameCount, f=clamp(u)*(a.loop?n:n-1), i=Math.min(n-1,Math.floor(f)), j=i+1;
+ const l=arr[i], r=j>=n?{rootMotionCm:a.rootDisplacementCm,headingDeg:a.headingChangeDeg,noseAnchorCm:arr[0].noseAnchorCm,footContact:arr[0].footContact}:arr[j], w=clamp(f-i);
+ let root=l.rootMotionCm.map((v,k)=>lerp(v,r.rootMotionCm[k],w)),heading=lerp(l.headingDeg,r.headingDeg,w);
+ // Exact circle, not chord-to-chord translation. The sprite itself already
+ // contains the full rotation and stance poses.
+ if(a.arc){const {radius,sign,variant}=a.arc;let q=clamp(u);
+   if(variant==='entry')q=2*(q**3-.5*q**4);
+   if(variant==='exit')q=2*(q-q**3+.5*q**4);
+   const v=q*Math.PI/2;root=[radius*Math.sin(v),sign*radius*(1-Math.cos(v)),0];heading=sign*q*90;}
+ return {root,heading,
+   tail:l.tailTipCm&&r.tailTipCm?l.tailTipCm.map((v,k)=>lerp(v,r.tailTipCm[k],w)):null,
+   nose:l.noseAnchorCm.map((v,k)=>lerp(v,r.noseAnchorCm[k],w)),foot:l.footContact,
+   frame:a.loop?Math.min(n-1,Math.floor(f)):Math.min(n-1,Math.round(f))};
+}
+// Fixed navigation graph. All movement endpoints match known sprite anchors.
+const XS=[85,118,180,223,300,355,433,526,575,641,730,780,883,930], YS=[80,120,150,185,225,262,320];
+const obstacles=[...PLATFORMS,{x1:77,x2:139,y1:37,y2:97}];
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), inside=(p,r,m=0)=>p.x>r.x1-m&&p.x<r.x2+m&&p.y>r.y1-m&&p.y<r.y2+m;
+const clear=p=>p.x>=45&&p.x<=945&&p.y>=45&&p.y<=325&&!obstacles.some(r=>inside(p,r,16))&&!(Math.abs(p.x-480)<22&&(p.y<149||p.y>221));
+const key=p=>p.x+','+p.y, nodes=new Map();
+for(const x of XS)for(const y of YS){const p={x,y};if(clear(p))nodes.set(key(p),p);}
+function crosses(a,b){return (a.x<480)!==(b.x<480)}
+function edge(a,b,open){if(a.x!==b.x&&a.y!==b.y)return false;if(crosses(a,b)&&(!open||a.y!==185||b.y!==185))return false;
+ for(let i=0,n=Math.ceil(dist(a,b)/5);i<=n;i++){if(!clear({x:lerp(a.x,b.x,i/n),y:lerp(a.y,b.y,i/n)}))return false;}return true;}
+const graph=new Map();
+for(const a of nodes.values()){const adj=[];for(const b of nodes.values()){if(a===b)continue;const ix=XS.indexOf(a.x),iy=YS.indexOf(a.y),jx=XS.indexOf(b.x),jy=YS.indexOf(b.y);if(Math.abs(ix-jx)+Math.abs(iy-jy)===1&&edge(a,b,true))adj.push(b)}graph.set(key(a),adj);}
+function nearest(p,filter=()=>true){let best=null;for(const q of nodes.values())if(filter(q)&&(!best||dist(p,q)<dist(p,best)))best=q;return best;}
+function route(a,b,open=true){
+ a=nodes.get(key(a))||nearest(a);b=nodes.get(key(b))||nearest(b);if(!a||!b)return null;
+ const ds=new Map([[key(a),0]]),prev=new Map(),todo=[a],done=new Set();
+ while(todo.length){todo.sort((q,r)=>ds.get(key(q))-ds.get(key(r)));let q=todo.shift(),k=key(q);if(done.has(k))continue;done.add(k);if(k===key(b)){let out=[b];while(prev.has(key(out[0])))out.unshift(prev.get(key(out[0])));let merged=[out[0]];for(let i=1;i<out.length;i++){const last=merged.at(-1),next=out[i+1];if(next&&((last.x===out[i].x&&out[i].x===next.x)||(last.y===out[i].y&&out[i].y===next.y))&&!crosses(last,next))continue;merged.push(out[i]);}return merged;}
+ for(const r of graph.get(k)||[]){if(!open&&crosses(q,r))continue;const j=key(r),d=ds.get(k)+dist(q,r);if(d<(ds.get(j)??Infinity)){ds.set(j,d);prev.set(j,q);todo.push(r);}}
+ }return null;
+}
+const floor=(x,y)=>({x,y,z:0});
+const spots={
+ basket:{name:'Körbchen',...floor(85,320),h:0}, rug:{name:'Teppich',...floor(223,225),h:0},sofa:{name:'Sofa',...floor(118,185),up:180,top:{x:62,y:185,z:35},h:0},
+ bench:{name:'Gartenbank',...floor(641,185),up:0,top:{x:697,y:185,z:35},h:180},box:{name:'Holzpodest',...floor(883,80),up:90,top:{x:883,y:136,z:35},h:270},
+ hall:{name:'Wohnzimmer',...floor(355,262)}, table:{name:'Am Tisch',...floor(180,120)}, toy:{name:'Spielzeug',...floor(180,150)}, window:{name:'Fenster',...floor(300,80)},
+ garden:{name:'Gartenweg',...floor(575,185)}, grass:{name:'Wiese',...floor(780,262)}, tree:{name:'Gartenrand',...floor(883,262)}, open:{name:'Freie Gartenfläche',...floor(780,80)},
+ insideDoor:{name:'Gartentür innen',...floor(433,185)}, outsideDoor:{name:'Gartentür außen',...floor(526,185)}
+};
+const face=(a,b)=>Math.abs(b.x-a.x)>=Math.abs(b.y-a.y)?(b.x>=a.x?0:180):(b.y>=a.y?90:270);
+const side=p=>p.x<480?'in':'out';
+const sleepIds=new Set(['sleep','curl_sleep']);
+function seeded(s){let x=s>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}}
+class World{
+ constructor(seed=42){this.seed=seed;this.random=seeded(seed);this.t=0;this.minutes=9*60;this.day=1;this.D={x:62,y:185,z:35,h:0,state:'curl'};this.V={x:355,y:262,h:270,state:'stand'};this.dq=[];this.vq=[];this.ds=null;this.vs=null;this.door=0;this.doorGoal=0;this.doorMoving=false;this.goal=null;this.vgoal=null;this.auto=true;this.respond=true;this.vNext=10;this.needs={rest:27,curiosity:72,contact:48,play:32};this.cool={};this.log=[];this.scores=[];this.stats={decisions:0,pet:0,timeout:0,waitDoor:0,cross:0,nightSleep:0,jump:0,chase:0,sprint:0};this.nextThink=0;this.lastSpot='sofa';this.lastFollow=-100;this.commandSerial=0;this.petOffer=0;this.nudgeUntil=0;this.action='Morgens auf dem Sofa';this.trail=[];this.note('Elli wacht langsam auf.');this.clip('curl_sleep');}
+ get night(){return this.minutes<390||this.minutes>=1320}
+ get open(){return this.door>=.999&&this.doorGoal===1}
+ note(message){this.log.unshift({at:this.t,time:this.time(),message});if(this.log.length>80)this.log.pop()}
+ time(){let m=Math.floor(this.minutes);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+ choose(a){return a[Math.floor(this.random()*a.length)]}
+ tail(){return this.dq.at(-1)?.to||this.ds?.to||this.D}
+ vtail(){return this.vq.at(-1)?.to||this.vs?.to||this.V}
+ clip(id,count=1,factor=1){const a=META.elli[id],from={...this.tail()};if(from.state!==a.startState)throw Error('Elli: '+from.state+' → '+id);
+ const [c,d]=vec(from.h),[x,y,z]=a.rootDisplacementCm;const to={x:+(from.x+(c*x-d*y)*count*factor).toFixed(7),y:+(from.y+(d*x+c*y)*count*factor).toFixed(7),z:from.z+z*count,h:mod(from.h+a.headingChangeDeg*count,360),state:a.endState};
+ const s={id,t:0,duration:a.durationMs*count/1000,count,from,to,factor};this.dq.push(s);return s}
+ turn(h){while(this.tail().h!==h){let delta=mod(h-this.tail().h,360);this.clip(delta===270?'turn_right':'turn_left')}}
+ stand(){const state=this.tail().state;if(state==='curl')this.clip('uncurl');if(state==='sleep')this.clip('wake');if(this.tail().state==='lie')this.clip('stand_lie');if(this.tail().state==='sit')this.clip('stand_sit');}
+ leavePlatform(){if(this.tail().z<1)return;const s=Object.values(spots).find(p=>p.top&&dist(p.top,this.tail())<.01);if(!s)throw Error('Unbekannter Sprungpunkt');this.stand();this.turn(mod(s.up+180,360));this.clip('jump_down');this.stats.jump++}
+ rounded(p,q){
+ const from=this.tail(),r=38.5,l1=dist(from,p),l2=dist(p,q),h1=face(from,p),h2=face(p,q),delta=mod(h2-h1,360);
+ if(l1<77||l2<77||![90,270].includes(delta)||crosses(from,p)||crosses(p,q)||[from,p,q].some(a=>Math.abs(a.x-480)<60))return false;
+ const [c,d]=vec(h1),sg=delta===90?1:-1,start={x:p.x-r*c,y:p.y-r*d};
+ for(let i=0;i<=16;i++){const a=i/16*Math.PI/2,x=r*Math.sin(a),y=sg*r*(1-Math.cos(a));if(!clear({x:start.x+c*x-d*y,y:start.y+d*x+c*y}))return false;}
+ const b=l1-r,e=l2-r,n1=Math.max(1,Math.round((b-10.5)/28)),n2=Math.max(1,Math.round((e-10.5)/28)),f1=b/(10.5+28*n1),f2=e/(10.5+28*n2);
+ if(f1<.76||f1>1.24||f2<.76||f2>1.24)return false;
+ this.stand();this.turn(h1);this.clip('walk_start',1,f1);this.clip('walk',n1,f1);this.clip(delta===90?'arc_walk_left':'arc_walk_right');this.clip('walk',n2,f2);this.clip('walk_stop',1,f2);return true;
+ }
+ move(p,gait='walk'){this.stand();let from=this.tail(),l=dist(from,p);if(l<.001)return;if(Math.abs(from.x-p.x)>.001&&Math.abs(from.y-p.y)>.001)throw Error('Nicht kardinal');this.turn(face(from,p));
+ if(gait==='sprint'&&l<125)gait='trot';if(gait==='trot'&&l<50)gait='walk';
+ const a=META.elli[gait],b=META.elli[gait+'_start'].rootDisplacementCm[0]+META.elli[gait+'_stop'].rootDisplacementCm[0],stride=a.rootDisplacementCm[0];const n=Math.max(0,Math.round((l-b)/stride)),f=l/(b+n*stride);
+ this.clip(gait+'_start',1,f);if(n)this.clip(gait,n,f);this.clip(gait+'_stop',1,f);if(gait==='sprint')this.stats.sprint++}
+ circleSafe(kind,dir){let p=this.tail(),r=kind==='chase'?22:20,sg=dir==='left'?1:-1,[c,d]=vec(p.h);for(let i=0;i<32;i++){let a=i/32*Math.PI*2,x=r*Math.sin(a),y=sg*r*(1-Math.cos(a));if(!clear({x:p.x+c*x-d*y,y:p.y+d*x+c*y})||Math.abs(p.x+c*x-d*y-480)<55)return false;}return true}
+ circle(kind){let dirs=['left','right'].filter(d=>this.circleSafe(kind,d));if(!dirs.length)return false;const name=kind+'_arc_'+this.choose(dirs);this.clip(name+'_start');this.clip(name);this.clip(name);this.clip(name+'_stop');return true}
+ vclip(id,to=null,h=this.vtail().h,sec=null){const a=META.vela[id],from={...this.vtail(),h},end={...from,...(to||{}),state:id==='kneel'||id==='kneeling'?'kneel':id==='standKneel'?'stand':from.state};this.vq.push({id,t:0,duration:sec??a.seconds,from,to:end,n:Math.max(1,Math.round((sec??a.seconds)/a.seconds))})}
+ vstand(){if(this.vtail().state==='kneel')this.vclip('standKneel')}
+ vmove(p){this.vstand();const a=this.vtail(),l=dist(a,p);if(l<.001)return;const h=face(a,p),q=f=>({x:lerp(a.x,p.x,f),y:lerp(a.y,p.y,f)});this.vclip('start',q(.14),h);this.vclip('walk',q(.86),h,Math.max(.35,l*.72/95));this.vclip('stop',p,h)}
+ setClock(m){this.minutes=mod(m,1440);this.note('Testzeit geändert: '+this.time());this.nextThink=this.t}
+ command(type,target=null,manual=true){if(manual){this.auto=false;this.vNext=this.t+30}
+ this.commandSerial++;this.vgoal={type,target,stage:'go',serial:this.commandSerial};if(type==='stand'){this.petOffer=0;}if(type==='door'||type==='doorwait'||type==='out'||type==='in'){this.note('Vela geht zur Gartentür.');this.followEvent={at:this.t,serial:this.commandSerial};}else this.note(type==='kneel'?'Vela bietet Streicheln an.':type==='stand'?'Vela setzt ihren Alltag fort.':'Vela geht zu '+(target?.name||'ihrem Ziel')+'.')}
+ requestDoor(value){if(value===0&&(this.crossing(this.ds,this.dq)||this.crossing(this.vs,this.vq)||Math.abs(this.D.x-480)<23||Math.abs(this.V.x-480)<23)){return false}if(this.doorGoal===value)return true;this.doorGoal=value;this.note(value?'Vela öffnet die Tür.':'Vela schließt die Tür.');return true}
+ crossing(s,q){return [s,...q].some(a=>a&&crosses(a.from,a.to))}
+ vStep(){if(this.vs||this.vq.length)return;const g=this.vgoal;
+ if(!g){if(this.auto&&this.t>=this.vNext){const d=side(this.V);let r=this.random();if(r<.12&&this.open)this.command('door',null,false);else if(r<.46)this.command(d==='in'?'out':'in',null,false);else if(r<.65)this.command('kneel',null,false);else this.command('go',this.choose(d==='in'?[spots.hall,spots.window,spots.rug]:[spots.grass,spots.open,spots.garden]),false);}return}
+ if(g.type==='stand'){this.vstand();this.vgoal=null;this.vNext=this.t+14;return}
+ if(g.type==='kneel'){if(g.stage==='go'){this.petOffer=this.t+24;const safe=q=>side(q)===side(this.V)&&Math.abs(q.x-480)>75;
+ if(!g.target){g.target=this.D.z<1?nearest(this.D,q=>safe(q)&&dist(q,this.D)>=46&&dist(q,this.D)<=82):null;
+ if(!g.target)g.target=nearest(this.V,safe);}
+ const p=g.target;
+ if(p&&dist(this.V,p)>1){const r=route(this.V,p,this.open);if(r&&r.length>1){this.vmove(r[1]);return}}
+ this.vclip('kneel',null,face(this.V,this.D));g.stage='wait';this.petOffer=this.t+24;return}
+ if(this.t>=this.petOffer){this.vstand();this.vgoal=null;this.vNext=this.t+12;}return}
+ let target=g.target;if(['door','doorwait','in','out'].includes(g.type)){
+ const desired=g.type==='in'?'in':g.type==='out'?'out':side(this.V);
+ if(!['door','doorwait'].includes(g.type)&&side(this.V)===desired){this.vgoal=null;this.vNext=this.t+13;return}
+ const near={x:side(this.V)==='in'?433:526,y:150},far=side(this.V)==='in'?spots.outsideDoor:spots.insideDoor;
+ if(g.stage==='passing'){const r=route(this.V,far,this.open);if(r?.length>1)this.vmove(r[1]);return}
+ if(dist(this.V,near)>1){let r=route(this.V,near,this.open);if(r?.length>1)this.vmove(r[1]);else this.vgoal=null;return}
+ if(g.type==='doorwait'){this.vgoal=null;this.vNext=this.t+15;return}
+ if(g.stage==='using'){if(!this.requestDoor(g.value))return;g.stage='opening';}
+ if(g.stage==='opening'){if(this.door!==this.doorGoal)return;if(g.type==='door'){this.vgoal=null;this.vNext=this.t+15;return}if(this.open)g.stage='passing';return}
+ // Door operation is always performed by Vela, never Elli.
+ if(g.type!=='door'&&this.open){g.stage='passing';return}
+ g.value=g.type==='door'?(this.open?0:1):1;this.vclip('use',null,side(this.V)==='in'?0:180);g.stage='using';return;
+ }
+ if(target){const r=route(this.V,target,this.open);if(r&&r.length>1){this.vmove(r[1]);return}}
+ this.vgoal=null;this.vNext=this.t+12+this.random()*15;
+ }
+ score(){const n=this.needs,d=this.night,sc=[];
+ const add=(id,name,val,spot=null)=>sc.push({id,name,val:Math.round(clamp(val,0,130)),spot});
+ const home=side(this.D)==='in';const restspots=d?(this.cooling('basket')&&!home?[spots.bench]:[spots.basket]):home?[spots.sofa,spots.rug]:[spots.bench,spots.rug];
+ const rest=restspots.filter(p=>d||!this.cooling('rest'));const r=rest.length?this.choose(rest):null;
+ if(r)add('rest','Ausruhen',n.rest*(d?1.12:.9)+(d?45:0),r);
+ let exp=Object.values(spots).filter(p=>[spots.table,spots.toy,spots.window,spots.hall,spots.garden,spots.grass,spots.tree,spots.open,spots.box].includes(p)&&p.name!==this.lastSpot&&(!this.cool[p.name]||this.cool[p.name]<this.t));
+ // A closed door is only considered occasionally, but interest may still make her wait.
+ let local=exp.filter(p=>side(p)===side(this.D));if(local.length&&this.random()<.78)exp=local;
+ if(exp.length)add('explore','Erkunden',n.curiosity*(d?.28:1)+this.random()*12,this.choose(exp));
+ if(!d&&!this.cooling('play'))add('play','Spielen / Rute jagen',n.play*.84+this.random()*8,home?spots.rug:spots.open);
+ if(!d&&!this.cooling('contact')&&side(this.V)===side(this.D)&&this.V.state==='stand'&&!this.vgoal&&Math.abs(this.V.x-480)>75)add('contact','Kontakt suchen',n.contact+this.random()*8,null);
+ if(!d&&!this.cooling('wander'))add('wander','Ein Stück laufen',32+this.random()*10,this.choose(home?[spots.window,spots.hall,spots.rug]:[spots.open,spots.grass,spots.tree]));
+ add('idle','Umschauen',12,null);return sc.sort((a,b)=>b.val-a.val)}
+ cooling(id){return (this.cool[id]||0)>this.t}
+ startGoal(id,spot,name){this.goal={id,spot,stage:'travel',started:this.t,serial:this.followEvent?.serial,deadline:0};this.action=name+(spot?' · '+spot.name:'');this.note(this.action)}
+ finish(cool=0){const g=this.goal;if(g&&cool)this.cool[g.id]=this.t+cool;this.goal=null;this.nextThink=this.t+.7}
+ contactPoint(){let v=this.V;const ok=p=>side(p)===side(v)&&Math.abs(v.x-480)>75&&Math.abs(p.x-480)>65&&dist(p,v)>=38&&dist(p,v)<=76&&dist(p,this.D)<480;return nearest(v,p=>ok(p)&&(p.x===v.x||p.y===v.y))||nearest(v,ok)}
+ interrupt(){let g=this.goal;if(!this.night&&this.petOffer>this.t&&this.V.state==='kneel'&&side(this.D)===side(this.V)&&dist(this.D,this.V)<230&&g?.id!=='pet'&&g?.id!=='contact'&&!this.cooling('pet')){
+ const p=this.contactPoint();if(p){this.startGoal('pet',p,'Vela hockt sich hin – Elli kommt');return true}}
+ if(this.followEvent&&this.followEvent.at>this.lastFollow&&this.t-this.followEvent.at<23&&dist(this.D,this.V)<205&&(!this.night||this.D.state==='stand')&&!(g?.id==='rest'&&g.stage==='sleep'&&this.needs.rest>35)&&g?.id!=='follow'&&g?.stage!=='waitDoor'&&!['pet','contact'].includes(g?.id)){
+ this.lastFollow=this.followEvent.at;this.startGoal('follow',side(this.V)===side(this.D)?(side(this.D)==='in'?spots.insideDoor:spots.outsideDoor):(side(this.V)==='in'?spots.insideDoor:spots.outsideDoor),'Elli folgt Vela zur Tür');return true}
+ if(this.night&&this.needs.rest>39&&g&&!['rest','follow','pet'].includes(g.id)){this.startGoal('rest',spots.basket,'Zeit fürs Körbchen');return true}return false}
+ dStep(){if(this.ds||this.dq.length)return;
+ if(this.t>=this.nextThink){this.interrupt();this.nextThink=this.t+.8}
+ let g=this.goal;
+ if(!g){if(this.t+1e-6<this.nextThink-.8){this.clip(this.D.state==='curl'?'curl_sleep':this.D.state==='sleep'?'sleep':this.D.state==='lie'?'lie':this.D.state==='sit'?'sit':'idle');return}
+ this.scores=this.score();this.stats.decisions++;let best=this.scores[0];this.startGoal(best.id,best.spot,best.name);g=this.goal;this.nextThink=this.t+.8;}
+ if(g.id==='idle'){this.stand();this.clip('look');this.finish(5);return}
+ if(g.stage==='waitDoor'){
+ if(this.open){if(this.followEvent)this.lastFollow=this.followEvent.at;g.stage='travel';this.stand();this.note('Die Tür ist frei – Elli geht weiter.');return}
+ if(this.t>=g.deadline){this.note('Keine Reaktion an der Tür. Elli lässt ab.');this.stats.timeout++;this.lastSpot=g.spot?.name;this.cool[g.spot?.name]=this.t+45;if(g.spot===spots.basket)this.cool.basket=this.t+50;this.cool.follow=this.t+20;this.finish(28);this.stand();this.clip('look');return}
+ if(this.D.state==='stand')this.clip('sit_down');else this.clip('sit');return;}
+ if(g.id==='follow'&&g.stage==='travel'){if(side(this.V)!==side(this.D))g.spot=side(this.V)==='in'?spots.insideDoor:spots.outsideDoor;else if(side(this.V)===side(this.D)&&g.followed){this.finish(20);this.stand();this.clip('wag');return}}
+ if(g.id==='contact'&&g.stage==='travel'){const p=this.contactPoint();if(!p||this.vgoal&&this.vgoal.type!=='kneel'){this.finish(20);this.stand();this.clip('look');return}g.spot={...p,name:'Vela'};}
+ if(g.id==='pet'&&g.stage==='travel'){const p=this.contactPoint();if(!p||this.V.state!=='kneel'||this.t>=this.petOffer){this.finish(12);this.stand();this.clip('look');return}g.spot={...p,name:'Vela'};}
+ if(g.stage==='travel'){
+ const s=g.spot;if(!s){this.finish();this.stand();this.clip('idle');return}
+ const atop=s.top&&dist(this.D,s.top)<.01&&this.D.z>1;
+ if(this.D.z>1&&!atop){this.leavePlatform();return}
+ if(!atop&&dist(this.D,s)>1){
+ const r=route(this.D,s,true);if(!r||r.length<2){this.note('Ziel momentan nicht erreichbar.');this.finish(25);this.stand();this.clip('idle');return}
+ const p=r[1];if(crosses(this.D,p)&&!this.open){g.stage='waitDoor';g.deadline=this.t+10+this.random()*5;this.action='Warten an der geschlossenen Tür';this.stats.waitDoor++;this.note('Elli wartet auf Vela – Tür geschlossen.');this.stand();this.turn(face(this.D,p));this.clip('sit_down');return}
+ let gait=g.id==='explore'&&this.random()<.48?'sniff_walk':(g.id==='wander'||g.id==='play')&&dist(this.D,p)>125&&this.random()<.27?'sprint':g.id==='follow'?'trot':'walk';
+ if(gait==='walk'&&r.length>2&&this.rounded(p,r[2]))return;this.move(p,gait);if(crosses(this.D,p)){this.stats.cross++;g.followed=true;}return}
+ if(s.top&&!atop){this.stand();this.turn(s.up);this.clip('jump_up');this.stats.jump++;return}
+ g.stage='arrive';this.lastSpot=s.name;
+ }
+ if(g.id==='rest'){
+ if(g.stage==='arrive'){
+ const same=this.D.state==='curl'||this.D.state==='sleep';if(!same){this.stand();if(this.D.z===0&&g.spot!==spots.basket&&this.random()<.45)this.circle('settle');if(g.spot.h!=null)this.turn(g.spot.h);this.clip('lie_down');this.clip(g.spot===spots.rug&&!this.night?'fall_asleep':'curl_down');}
+ g.stage='sleep';g.deadline=this.t+(this.night?55:15+this.random()*18);this.action='Schlafen · '+g.spot.name;this.note(this.action);if(this.night&&g.spot===spots.basket)this.stats.nightSleep++;return}
+ if(this.night&&g.spot!==spots.basket&&!this.cooling('basket')){this.startGoal('rest',spots.basket,'Zeit fürs Körbchen');return}
+ if(!this.night&&(this.t>=g.deadline||g.spot===spots.basket)){this.finish(this.night?5:12);this.stand();this.clip('stretch');return}
+ this.clip(this.D.state==='curl'?'curl_sleep':'sleep');return}
+ if(g.id==='follow'){
+ if(side(this.V)!==side(this.D)){g.stage='travel';g.spot=side(this.V)==='in'?spots.insideDoor:spots.outsideDoor;return}
+ if(g.followed){this.finish(15);this.stand();this.clip('wag');return}
+ if(g.stage==='arrive'){g.stage='followWait';g.deadline=this.t+12;this.stand();this.clip('sit_down');return}
+ if(g.stage==='followWait'){if(side(this.V)!==side(this.D)){g.stage='travel';return}if(this.t>g.deadline){this.stats.timeout++;this.note('Vela geht nicht weiter. Elli zieht weiter.');this.finish(20);this.stand();this.clip('look');return}this.clip('sit');return}
+ }
+ if(g.id==='contact'||g.id==='pet'){
+ if(dist(this.D,this.V)>90){this.note('Vela ist weitergegangen.');this.finish(20);this.stand();this.clip('look');return}
+ if(g.stage==='arrive'){this.stand();this.turn(face(this.D,this.V));if(g.id==='contact'){this.clip('nudge');this.clip('wag');g.stage='ask';g.deadline=this.t+9;this.nudgeUntil=g.deadline;this.note('Elli stupst Vela an.');if(this.auto&&this.respond&&!this.vgoal)this.command('kneel',null,false);return}g.stage='ask';g.deadline=this.t+10;}
+ if(g.stage==='ask'){if(this.V.state==='kneel'&&this.petOffer>this.t){this.clip('pet',2);this.stats.pet++;this.note('Vela streichelt Elli.');g.stage='petted';this.action='Streicheleinheiten';this.cool.pet=this.t+20;return}if(this.t>=g.deadline){this.stats.timeout++;this.note('Elli wartet nicht länger und geht ihrer Wege.');this.finish(35);this.clip('look');return}this.clip('wag');return}
+ if(g.stage==='petted'){this.needs.contact=Math.max(0,this.needs.contact-32);this.cool.contact=this.t+40;this.finish(20);this.stand();this.clip('wag');return}
+ }
+ if(g.id==='play'){this.stand();if(this.circle('chase')){this.stats.chase++;this.note('Elli jagt spielerisch ihre Rute.');this.clip('shake')}else this.clip('wag',2);this.needs.play=Math.max(0,this.needs.play-37);this.finish(65);return}
+ if(g.id==='explore'){this.stand();this.clip('sniff');this.clip('look');this.needs.curiosity=Math.max(0,this.needs.curiosity-27);this.cool[g.spot.name]=this.t+35;this.finish(4);return}
+ this.stand();this.clip('look');this.cool.wander=this.t+10;this.finish(10);
+ }
+ pose(s,p,t,dog=true){if(!s){if(!dog)return {...p,id:p.state==='kneel'?'kneeling':'idle',frame:0};const id={curl:'curl_sleep',sleep:'sleep',lie:'lie',sit:'sit',stand:'idle'}[p.state]||'idle';s={id,t:t,duration:META.elli[id].durationMs/1000,count:1,from:p,to:p,factor:1};}
+ if(!dog){const a=META.vela[s.id],u=clamp((t-s.t)/s.duration),m=s.id==='start'?u*u:s.id==='stop'?1-(1-u)*(1-u):u;return {x:lerp(s.from.x,s.to.x,m),y:lerp(s.from.y,s.to.y,m),h:s.from.h,id:s.id,frame:a.loop?Math.min(a.framesPerDirection-1,Math.floor(mod(u*s.n,1)*a.framesPerDirection)):Math.round(u*(a.framesPerDirection-1))}}
+ const a=META.elli[s.id],dur=a.durationMs/1000,elapsed=clamp(t-s.t,0,s.duration),cy=a.loop?Math.min(s.count-1,Math.floor(elapsed/dur)):0,u=clamp((elapsed-cy*dur)/dur),r=sample(a,u),[c,d]=vec(s.from.h),rx=(r.root[0]+cy*a.rootDisplacementCm[0])*s.factor,ry=r.root[1]*s.factor,x=s.from.x+c*rx-d*ry,y=s.from.y+d*rx+c*ry,z=s.from.z+r.root[2];
+ return {x,y,z,h:mod(s.from.h+r.heading,360),row:mod(-s.from.h/90,4),frame:r.frame,id:s.id,segment:s,progress:u,state:s.from.state,tail:r.tail?{x:x+c*r.tail[0]-d*r.tail[1],y:y+d*r.tail[0]+c*r.tail[1],z:z+r.tail[2]}:null,nose:{x:x+c*r.nose[0]-d*r.nose[1],y:y+d*r.nose[0]+c*r.nose[1],z:z+r.nose[2]}}
+ }
+ step(dt=.05){this.t+=dt;this.minutes+=dt*2;if(this.minutes>=1440){this.minutes-=1440;this.day++}
+ // Change needs continuously, with no inference or geometry work at each tick.
+ const sleeping=this.ds&&sleepIds.has(this.ds.id);const n=this.needs;n.rest=clamp(n.rest+dt*(sleeping?-1.25:this.night?.33:.19),0,100);n.curiosity=clamp(n.curiosity+dt*(sleeping?.055:.24),0,100);n.contact=clamp(n.contact+dt*.19,0,100);n.play=clamp(n.play+dt*.16,0,100);
+ this.door=clamp(this.door+Math.sign(this.doorGoal-this.door)*Math.min(Math.abs(this.doorGoal-this.door),dt/1.05),0,1);
+ for(const actor of ['d','v']){let s=this[actor+'s'];if(s&&this.t>=s.t+s.duration-1e-8){this[actor==='d'?'D':'V']={...s.to};this[actor+'s']=null;}
+ if(!this[actor+'s']&&!this[actor+'q'].length){if(actor==='d')this.dStep();else this.vStep();}
+ if(!this[actor+'s']&&this[actor+'q'].length){let s=this[actor+'q'].shift();s.t=this.t;this[actor+'s']=s;if(actor==='d'&&dist(s.from,s.to)>1){this.trail.push(s);if(this.trail.length>18)this.trail.shift()}}
+ }
+ }
+}
+let sim=new World();
+const dogAt=t=>sim.pose(sim.ds,sim.D,t??sim.t),velaAt=t=>sim.pose(sim.vs,sim.V,t??sim.t,false),doorAt=()=>sim.door;
+
+/* Canvas renderer - original low-cost isometric set. Static background cached.
+   Props are depth sorted with the two baked sprite actors. */
+const W=1160,H=720,SCALE=1,OX=800,OY=162,CS=Math.SQRT1_2,SS=Math.sin(32*Math.PI/180),ZZ=Math.cos(32*Math.PI/180);
+let ctx, images={}, floorCache=null;
+const proj=(x,y,z=0)=>[OX+SCALE*(y-x)*CS,OY+SCALE*((x+y)*CS*SS-z*ZZ)];
+function path(points,fill,stroke=null,width=1){ctx.beginPath();for(let i=0;i<points.length;i++){const p=points[i];i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function p3(points,fill,stroke=null,width=1){path(points.map(p=>proj(...p)),fill,stroke,width)}
+function polyRect(x1,y1,x2,y2,z,fill,stroke=null,width=1){p3([[x1,y1,z],[x2,y1,z],[x2,y2,z],[x1,y2,z]],fill,stroke,width)}
+function line3(points,col,w=1){ctx.beginPath();points.forEach((v,i)=>{const p=proj(...v);i?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+function ellipse3(x,y,z,rx,ry,col,stroke=null){const p=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;p.push([x+rx*Math.cos(a),y+ry*Math.sin(a),z])}p3(p,col,stroke)}
+function ellipse2(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
+function box(x1,y1,x2,y2,z1,z2,c,stroke='rgba(62,48,35,.18)'){
+ p3([[x2,y1,z1],[x2,y2,z1],[x2,y2,z2],[x2,y1,z2]],c[1],stroke);
+ p3([[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]],c[2],stroke);
+ polyRect(x1,y1,x2,y2,z2,c[0],stroke);
+}
+const wood=['#cda67e','#98714e','#af865f'],darkWood=['#a68463','#74543b','#8b684b'],sage=['#9aaa93','#687d69','#81947b'];
+function seed(s){return ()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296}}
+function wallY(x1,x2,y,z,fill){p3([[x1,y,0],[x2,y,0],[x2,y,z],[x1,y,z]],fill,'#c7c7b5',.7)}
+function wallX(y1,y2,x,z,fill){p3([[x,y1,0],[x,y2,0],[x,y2,z],[x,y1,z]],fill,'#c7c7b5',.7)}
+function drawGround(){
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#eaf0e8');bg.addColorStop(1,'#d9e3d8');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Foundation has a softly shaded cut edge.
+ p3([[-5,-5,-9],[985,-5,-9],[985,370,-9],[-5,370,-9]],'#b9cbb4');
+ box(0,0,980,365,-12,0,['#cad8b8','#819477','#a0b499'],'#a6b69b');
+ polyRect(480,0,980,365,.1,'#9fb58a');
+ const rnd=seed(812);
+ for(let i=0;i<1200;i++){
+   const x=481+498*rnd(),y=2+361*rnd(),w=2+rnd()*5;
+   if(y>145&&y<220)continue;
+   ellipse3(x,y,.15,w,w*.6,['#96ad80','#a8be95','#8da77d','#b2c39a'][i%4]);
+ }
+ // Patio and path to the bench.
+ polyRect(480,143,645,225,.3,'#c3c4b3','#9fa593');
+ for(let x=480;x<645;x+=33)for(let y=143;y<224;y+=27){
+   const xx=Math.min(x+31,645),yy=Math.min(y+25,225);
+   polyRect(x+1,y+1,xx,yy,.45,['#d0cdc0','#babfb4','#c7c6bb','#d8d1c3'][Math.floor(rnd()*4)],'#aab0a0',.5)
+ }
+ for(let x=667;x<830;x+=41)polyRect(x,167,x+29,202,.3,'#bfc4b4','#a6ae9c');
+ // Interior plank flooring with restrained natural pattern.
+ polyRect(0,0,480,365,.2,'#d0ae86');
+ for(let y=0;y<365;y+=22){
+  let off=Math.floor(rnd()*65)-55;
+  for(let x=off;x<480;x+=78){
+   const x1=Math.max(0,x),x2=Math.min(480,x+78),y2=Math.min(365,y+22);
+   if(x2<=x1)continue;
+   const cols=['#d7b58d','#d0ab80','#dfbe95','#cea77b','#d4b28b','#d9b78e'];
+   polyRect(x1,y,x2,y2,.25,cols[Math.floor(rnd()*cols.length)],'#b89770',.5);
+   if(x2-x1>12){
+    const zz=y+4+rnd()*14,mid=x1+4+rnd()*Math.max(1,x2-x1-8);
+    line3([[x1+3,zz,.27],[mid,zz+.5,.27],[x2-3,zz,.27]],'rgba(125,86,52,.12)',.65);
+   }
+  }
+ }
+ // Flat woven rug with gentle rounded ends / fine border.
+ polyRect(172,121,371,254,.8,'#d5c6ae','#ae9a83');
+ polyRect(177,126,366,249,.9,'#b97d66');
+ polyRect(183,132,360,243,1,'#e5d6be');
+ polyRect(189,138,354,237,1.05,'#c3b39c');
+ for(let i=0;i<10;i++)line3([[189+i*16.5,138,1.1],[189+i*16.5,237,1.1]],'rgba(236,226,210,.17)',1);
+ for(let i=0;i<11;i++){let y=134+i*10;line3([[174,y,.9],[168,y,.9]],'#a9957d',1.25);line3([[369,y,.9],[375,y,.9]],'#a9957d',1.25)}
+ // Rear walls only; the foreground stays cut away so interior is legible.
+ wallY(0,480,0,132,'#f1eadb');wallX(0,365,0,132,'#e8e2d2');
+ p3([[0,0,132],[480,0,132],[480,-4,132],[0,-4,132]],'#faf7ed');
+ p3([[0,0,132],[0,365,132],[-4,365,132],[-4,0,132]],'#f7f3e7');
+ wallY(0,480,.3,7,'#ad8e6e');wallX(0,365,.3,7,'#b59677');
+ // Window in the x=0 wall; view of foliage.
+ p3([[.5,65,57],[.5,229,57],[.5,229,111],[.5,65,111]],'#b1c8cc','#a39276',5);
+ p3([[1,67,60],[1,227,60],[1,227,108],[1,67,108]],'#d6e5e3');
+ p3([[1,68,61],[1,227,61],[1,227,74],[1,200,87],[1,170,75],[1,145,92],[1,100,77],[1,68,83]],'#afc8a9');
+ line3([[1,146,59],[1,146,110]],'#faf4e5',3);
+ line3([[1,65,83],[1,229,83]],'#faf4e5',2.5);
+ box(0,61,9,233,54,57,['#cda986','#9f785c','#b28e6d']);
+ // Three framed wall prints.
+ for(const x of [180,232,284]){
+  p3([[x,1,77],[x+36,1,77],[x+36,1,113],[x,1,113]],'#c5aa86','#836d56',2);
+  p3([[x+3,1.2,80],[x+33,1.2,80],[x+33,1.2,110],[x+3,1.2,110]],'#f4ead6');
+  p3([[x+6,1.4,83],[x+15,1.4,96],[x+20,1.4,91],[x+30,1.4,104],[x+30,1.4,83]],x===232?'#c48575':'#9baa8f');
+ }
+ // Garden rear fence and shrubs, behind the path.
+ for(let x=492;x<=970;x+=38){
+   box(x,0,x+5,6,0,58,['#c0aa8d','#9c8468','#ad987c']);
+   if(x<950){box(x+4,0,x+38,3,33,38,['#bda98f','#9f896d','#ad9679']);box(x+4,0,x+38,3,13,18,['#bda98f','#9f896d','#ad9679'])}
+ }
+ for(const x of [512,585,690,760,927,958])plant(x,20,22+10*rnd(),false);
+ // Separated spaces; low cutaway wall sections around the doorway.
+ polyRect(472,0,488,130,.4,'#aaa38f');polyRect(472,240,488,365,.4,'#aaa38f');
+}
+function plant(x,y,h,pot=true){
+ if(pot)box(x-10,y-10,x+10,y+10,0,17,['#ad765c','#965c45','#bc8869']);
+ const z=pot?17:0,[sx,sy]=proj(x,y,z);
+ ellipse3(x,y,z,11,11,'#81765c');
+ for(let j=0;j<7;j++){
+  const a=j*2.39,dx=Math.cos(a)*h*.38,dy=Math.sin(a)*h*.38;const f=proj(x+dx,y+dy,z+h*(.62+(j%3)*.10));
+  line3([[x,y,z],[x+dx,y+dy,z+h*.60]],'#526e50',1.2);
+  ellipse2(f[0],f[1],h*.23,h*.28,['#6d8b63','#809d72','#91aa80'][j%3]);
+ }
+}
+function sofaBase(){
+ ellipse3(59,185,0,51,78,'rgba(61,56,48,.11)');
+ for(const x of [23,87])for(const y of [125,241])box(x,y,x+6,y+6,0,11,darkWood);
+ box(19,120,95,251,8,27,['#8d9d90','#627568','#758a7b']);
+ box(20,123,94,248,27,35,['#b4c1ae','#859a86','#9eaf99']);
+ line3([[56,124,35.2],[56,247,35.2]],'#90a28e',1);
+ line3([[20,185,35.2],[94,185,35.2]],'#90a28e',1);
+}
+function sofaBack(){
+ box(12,120,23,251,10,78,['#a9b8a4','#768b7a','#8e9f8c']);
+ box(22,126,31,245,35,73,['#afbea9','#829381','#98aa93']);
+ line3([[23,185,35],[23,185,73]],'#829783',1);
+}
+function arm(y){box(14,y,94,y+9,25,55,['#b2c0ab','#829581','#97a994']);}
+function bench(){
+ ellipse3(712,185,0,56,66,'rgba(55,75,47,.12)');
+ for(let x of [677,746])for(let y of [132,236])box(x,y,x+6,y+6,0,30,darkWood);
+ box(670,125,755,245,25,35,wood);
+ for(let y=145;y<245;y+=20)line3([[671,y,35.2],[754,y,35.2]],'#916d4e',1.25);
+}
+function platform(){
+ ellipse3(886,158,0,48,46,'rgba(64,84,53,.13)');
+ box(844,115,928,200,0,35,['#c6a37c','#a0805e','#b08f69']);
+ for(let y=132;y<200;y+=17)line3([[845,y,35.2],[927,y,35.2]],'#9a7858',1);
+ for(let z=9;z<33;z+=9){line3([[928,116,z],[928,199,z]],'#92704e',1);line3([[845,200,z],[928,200,z]],'#a3835f',1)}
+}
+function drawDoor(open){
+ const h=180,angle=open*Math.PI/2,hinge=[480,240],end=[hinge[0]+110*Math.sin(angle),hinge[1]-110*Math.cos(angle)];
+ const leafTop=156;
+ p3([[...hinge,0],[...end,0],[...end,leafTop],[...hinge,leafTop]],'#a2805f','#74583d',1.8);
+ const f=(t,z)=>[lerp(hinge[0],end[0],t),lerp(hinge[1],end[1],t),z];
+ p3([f(.075,10),f(.925,10),f(.925,65),f(.075,65)],'#bc9976','#876849');
+ p3([f(.075,77),f(.925,77),f(.925,146),f(.075,146)],'#bfd3ce','#755f47',1);
+ p3([f(.09,80),f(.91,80),f(.91,144),f(.09,144)],'rgba(225,240,233,.34)');
+ line3([f(.51,78),f(.51,146)],'#a2805f',2);
+ const a=proj(...f(.84,72));ellipse2(a[0],a[1],2.7,2.1,'#dfc99c');line3([f(.82,72),f(.75,72)],'#ead3a2',2);
+}
+function doorFrame(){
+ for(let y of [124,240])box(474,y,486,y+7,0,178,['#d7c3a5','#9f8667','#b69a7a']);
+ box(474,124,486,247,172,181,['#ddc9ad','#a48b6d','#baa185']);
+}
+function bowl(x,y){
+ ellipse3(x,y,0,14,12,'rgba(72,58,43,.14)');
+ ellipse3(x,y,1,11,11,'#657c80');ellipse3(x,y,5,11,11,'#e5eae1','#729095');
+ ellipse3(x,y,5.1,7.6,7.6,'#a9ccd2');ellipse3(x-1,y-2,5.2,3,1,'#e4f0e9');
+}
+function basket(x,y){
+ // A low-entry cushion, accessible without a jump.
+ ellipse3(x,y,0,45,29,'rgba(63,55,44,.12)');
+ ellipse3(x,y,1,44,28,'#b89473','#957456');ellipse3(x,y,4,43,27,'#d4b08a','#94704e');
+ ellipse3(x,y,4.2,38,23,'#a67e60');ellipse3(x,y,4.4,36,21,'#d8c9ae');
+ for(let i=0;i<24;i++){let a=i/24*Math.PI*2;line3([[x+41*Math.cos(a),y+25*Math.sin(a),1],[x+42*Math.cos(a),y+26*Math.sin(a),4]],'#9b7959',.7)}
+}
+function table(){
+ for(let x of [82,129])for(let y of [42,87])box(x,y,x+5,y+5,0,53,darkWood);
+ box(77,37,139,97,53,58,wood);
+ // A little book and a mug.
+ box(85,46,106,65,58,60,['#a7b4a1','#687961','#819078']);
+ line3([[86,47,60.1],[104,47,60.1]],'#e5ddd1',1.2);
+ ellipse3(119,78,58,6,6,'#ac8c77');ellipse3(119,78,67,6,6,'#f3ead4','#ad9b87');ellipse3(119,78,67.1,4,4,'#927258');
+}
+function toy(x,y){
+ ellipse3(x,y,0,9,6,'rgba(62,48,26,.1)');const p=proj(x,y,3);
+ ellipse2(p[0],p[1],5,4,'#a96b51');ellipse2(p[0]-1,p[1]-1,2.5,1.5,'#c88464');
+}
+function drawActor(d,debug){
+ const a=META.elli[d.id],q=proj(d.x,d.y,d.z),sf=SCALE/.8878519742961667;
+ const image=images[d.id];const dz=d.id.startsWith('jump')?Math.max(0,d.z-(d.segment.from.z)):0;
+ const cols=a.atlasColumns??a.frameCount,rows=a.atlasRowsPerDirection??1;
+ ctx.drawImage(image,(d.frame%cols)*112,(d.row*rows+Math.floor(d.frame/cols))*92,112,92,q[0]-56*sf,q[1]-66*sf,112*sf,92*sf);
+ if(debug){
+  ellipse3(d.x,d.y,d.z,6,4,'#e8b060','#fff4d8');
+  let [vx,vy]=vec(d.h);line3([[d.x,d.y,d.z],[d.x+25*vx,d.y+25*vy,d.z]],'#ffe0a2',1.5);
+  const nose=proj(d.nose.x,d.nose.y,d.nose.z);ellipse2(nose[0],nose[1],2.5,2.5,'#f9ca73');
+  if(d.tail){const tail=proj(d.tail.x,d.tail.y,d.tail.z);ellipse2(tail[0],tail[1],2.5,2.5,'#b4e8cc');}
+ }
+}
+function drawVela(v,debug){
+ const a=META.vela[v.id],direction=mod(1-Math.round(v.h/45),8),col=v.frame%a.columns,row=direction*a.rowsPerDirection+Math.floor(v.frame/a.columns),
+ f=a.frames.find(f=>f.direction===direction&&f.index===v.frame),q=proj(v.x,v.y,0),sf=1.48;
+ const ground=f?.ground??[a.width/2,83.88],im=images['v_'+v.id];
+ ctx.drawImage(im,col*a.width,row*a.height,a.width,a.height,q[0]-ground[0]*sf,q[1]-ground[1]*sf,a.width*sf,a.height*sf);
+ if(debug){ellipse3(v.x,v.y,0,5,4,'#e8b060');if(f){for(let h of [f.left,f.right])ellipse2(q[0]+(h[0]-ground[0])*sf,q[1]+(h[1]-ground[1])*sf,3,3,'#a9e3ea')}}
+}
+function renderScene(target,t,opt={}){
+ ctx=target;const d=dogAt(t),v=velaAt(t),open=doorAt(t);
+ ctx.save();
+ // Transparent viewport support: callers can translate/scale once for zoom.
+ ctx.drawImage(floorCache,0,0);
+ const list=[],add=(depth,f)=>list.push({depth,f});
+ // Static props and actors share one stable painter ordering; support planes
+ // must render ahead of their supported actor.
+ add(180,sofaBack);add(235,()=>arm(120));add(230,sofaBase);add(335,()=>arm(242));
+ add(158,table);add(73,()=>plant(30,40,44));add(395,()=>basket(85,320));add(408,()=>bowl(153,252));
+ add(278,()=>toy(140,132));add(810,()=>toy(600,294));
+ add(835,()=>plant(520,319,35));add(1030,()=>plant(710,324,37));add(1125,()=>plant(819,306,42));add(1268,()=>plant(940,320,43));
+ let benchDepth=PLATFORMS[1].x1+PLATFORMS[1].y1+36;
+ if(d.z>1&&d.x>650&&d.x<780&&d.y>105&&d.y<265)benchDepth=d.x+d.y-8;
+ let boxDepth=PLATFORMS[2].x1+PLATFORMS[2].y1+40;
+ if(d.z>1&&d.x>820&&d.x<950&&d.y>95&&d.y<220)boxDepth=d.x+d.y-8;
+ add(benchDepth,bench);add(boxDepth,platform);
+ add(560,()=>box(472,0,488,124,0,15,['#ded4c1','#b7ab96','#c6bda8']));
+ add(790,()=>box(472,247,488,365,0,15,['#ded4c1','#b7ab96','#c6bda8']));
+ add(604,()=>box(474,124,486,131,0,178,['#d7c3a5','#9f8667','#b69a7a']));
+ add(728,()=>box(474,240,486,247,0,178,['#d7c3a5','#9f8667','#b69a7a']));
+ add(721,()=>box(474,124,486,247,172,181,['#ddc9ad','#a48b6d','#baa185']));
+ add(480+185+55*open,()=>{ctx.save();if(d.x>391&&d.x<480&&Math.abs(d.y-185)<48&&open<.75)ctx.globalAlpha=.29;drawDoor(open);ctx.restore()});
+ // Character ground shadows stay on the support plane; jump arc is separate.
+ let support=0;for(const p of PLATFORMS)if(d.x>=p.x1&&d.x<=p.x2&&d.y>=p.y1&&d.y<=p.y2&&d.z>=p.z-1)support=p.z;
+ add(d.x+d.y-.1,()=>{let [c,e]=vec(d.h),pts=[];const tight=META.elli[d.id].arc?.kind==='chase';
+  for(let i=0;i<32;i++){const a=i/32*Math.PI*2,x=Math.cos(a)*(tight?20:26),y=Math.sin(a)*(tight?13:10);pts.push([d.x+x*c-y*e,d.y+x*e+y*c,support+.15]);}
+  p3(pts,'rgba(39,44,36,.16)');
+ });
+ add(v.x+v.y-.1,()=>ellipse3(v.x,v.y,0,13,11,'rgba(44,40,32,.16)'));
+ add(d.x+d.y,()=>drawActor(d,opt.debug));add(v.x+v.y,()=>drawVela(v,opt.debug));
+ list.sort((a,b)=>a.depth-b.depth);for(const q of list)q.f();
+ if(opt.route){
+  for(const s of sim.trail)if(Math.hypot(s.to.x-s.from.x,s.to.y-s.from.y)>1){
+   const a=META.elli[s.id];
+   if(a.arc){const [c,d]=vec(s.from.h),p=[];
+    for(let i=0;i<=24;i++){let r=sample(a,i/24).root;p.push([s.from.x+c*r[0]-d*r[1],s.from.y+d*r[0]+c*r[1],s.from.z+.25]);}
+    line3(p,a.arc.kind==='chase'?'rgba(181,110,66,.66)':a.arc.kind==='settle'?'rgba(78,123,180,.62)':'rgba(45,105,95,.65)',2.0);
+   }else line3([[s.from.x,s.from.y,s.from.z+.2],[s.to.x,s.to.y,s.to.z+.2]],'rgba(45,105,95,.38)',1.7);
+  }
+  const p=proj(d.x,d.y,d.z);ellipse2(p[0],p[1],3,3,'#2d695f');
+  const g=sim.goal?.spot;if(g){const goal=g.top||g;ellipse3(goal.x,goal.y,goal.z+.5,11,8,'rgba(255,230,158,.42)','#9b6b32');const from=sim.ds?.to||sim.D;const r=route(from.z>1?g:from,g,true);if(r?.length>1)line3(r.map(p=>[p.x,p.y,.5]),'rgba(150,103,50,.6)',1.8);}
+
+ }
+ if(sim.night){ctx.fillStyle='rgba(34,54,94,.20)';ctx.fillRect(0,0,W,H);}
+ ctx.restore();
+ return {d,v,open};
+}
+function initRenderer(makeCanvas,loaded){images=loaded;floorCache=makeCanvas(W,H);ctx=floorCache.getContext('2d');drawGround();}
+
+const el=id=>document.getElementById(id),canvas=el('world'),screen=canvas.getContext('2d',{alpha:false}),sceneCanvas=document.createElement('canvas');
+sceneCanvas.width=W;sceneCanvas.height=H;const sceneCtx=sceneCanvas.getContext('2d',{alpha:false});
+let ready=false,playing=false,rate=1,followMode=false,zoom=1,showPath=false,debug=false,raf=0,last=0,acc=0,lastDraw=0,lastInfo=0,camX=null,camY=null;
+const buttonState=(id,v)=>el(id).setAttribute('aria-pressed',String(v));
+const needNames={rest:'Ruhe',curiosity:'Neugier',contact:'Nähe',play:'Spieltrieb'},needColors={rest:'#849bb3',curiosity:'#83a17f',contact:'#c48f78',play:'#b9a565'};
+for(const [id,name] of Object.entries(needNames)){const e=document.createElement('div');e.innerHTML='<div class="need-head"><span>'+name+'</span><span id="need-'+id+'">0</span></div><div class="bar" role="progressbar" aria-label="'+name+'" aria-valuemin="0" aria-valuemax="100"><i id="bar-'+id+'" style="background:'+needColors[id]+'"></i></div>';el('needs').append(e)}
+function resize(){const r=canvas.parentElement.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));draw(true)}
+function place(d){if(d.id.startsWith('jump'))return 'Sprung';for(const p of PLATFORMS)if(inside(d,p)&&d.z>33)return p.name;if(dist(d,spots.basket)<23)return 'Körbchen';if(d.x<480)return d.x>=172&&d.x<=371&&d.y>=121&&d.y<=254?'Teppich · Wohnzimmer':'Wohnzimmer';return 'Garten'}
+function camera(d){const w=canvas.width,h=canvas.height,sc=Math.min(w/W,h/H)*zoom;if(followMode){const [x,y]=proj(d.x,d.y,d.z);if(camX===null||!playing){camX=x;camY=y-35}else{camX=lerp(camX,x,.14);camY=lerp(camY,y-35,.14)}const sw=w/sc,sh=h/sc,cx=Math.max(Math.min(camX,W-sw/2),sw/2),cy=Math.max(Math.min(camY,H-sh/2),sh/2);return{sc,dx:w/2-cx*sc,dy:h/2-cy*sc}}return{sc,dx:(w-W*sc)/2,dy:(h-H*sc)/2}}
+let lastLog=null,lastScore=null;
+function info(d){el('clock').textContent=sim.time()+' · Tag '+sim.day+(sim.night?' · Nacht':'');el('place').textContent=place(d);el('action').textContent=META.elli[d.id].label;el('goal').textContent=sim.action;el('doorState').textContent=sim.open?'offen':sim.door<.001?'geschlossen':'in Bewegung';el('velaState').textContent=sim.V.state==='kneel'?'hockt':sim.vgoal?'unterwegs':'aktiv';el('auto').checked=sim.auto;el('respond').checked=sim.respond;
+ for(const [k,v]of Object.entries(sim.needs)){el('need-'+k).textContent=Math.round(v);el('bar-'+k).style.width=v+'%';el('bar-'+k).parentElement.setAttribute('aria-valuenow',Math.round(v))}
+ if(lastScore!==sim.scores){lastScore=sim.scores;el('scores').replaceChildren();for(const s of sim.scores.slice(0,5)){const r=document.createElement('div');r.className='score';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=s.name;b.textContent=s.val;r.append(a,b);el('scores').append(r)}}
+ el('why').textContent=sim.goal?.id==='follow'||sim.goal?.id==='pet'?'Direkter Reiz von Vela hat Vorrang.':sim.goal?.stage==='waitDoor'?'Elli kann keine Tür selbst öffnen.':sim.goal?.stage==='ask'?'Elli wartet auf eine Reaktion.':'Bedürfnisse, Tageszeit und Abklingzeiten bestimmen die Wahl.';
+ if(lastLog!==sim.log[0]){lastLog=sim.log[0];el('events').replaceChildren();for(const e of sim.log.slice(0,8)){const row=document.createElement('li'),time=document.createElement('time'),txt=document.createElement('span');time.textContent=e.time;txt.textContent=e.message;row.append(time,txt);el('events').append(row)}}
+ el('viewKey').textContent=(followMode?'Elli folgen':'Übersicht')+' · '+zoom.toFixed(1)+'×';
+}
+function draw(force=false){if(!ready)return;const d=dogAt(sim.t);renderScene(sceneCtx,sim.t,{route:showPath,debug});const c=camera(d);screen.setTransform(1,0,0,1,0,0);screen.fillStyle='#dce6da';screen.fillRect(0,0,canvas.width,canvas.height);screen.imageSmoothingEnabled=true;screen.drawImage(sceneCanvas,c.dx,c.dy,W*c.sc,H*c.sc);const n=performance.now();if(force||n-lastInfo>200){lastInfo=n;info(d)}}
+function tick(now){if(!playing){raf=0;return}if(!last)last=now;acc+=Math.min(.12,(now-last)/1000)*rate;last=now;while(acc>=.05){sim.step(.05);acc-=.05}if(now-lastDraw>=1000/24-1){draw();lastDraw=now}raf=requestAnimationFrame(tick)}
+function setPlay(v){if(!ready)return;playing=v;el('play').textContent=v?'Ⅱ Pause':'▶ Weiter';if(v){last=0;if(!raf)raf=requestAnimationFrame(tick)}else{if(raf)cancelAnimationFrame(raf);raf=0;draw(true)}}
+function setView(f,z){followMode=f;zoom=clamp(z,1,4);camX=null;buttonState('overview',!f);buttonState('follow',f);draw(true)}
+el('play').onclick=()=>setPlay(!playing);el('reset').onclick=()=>{const seed=clamp(Math.floor(Number(el('seed').value)||42),1,4294967295);el('seed').value=seed;sim=new World(seed);acc=0;camX=null;lastLog=null;lastScore=null;draw(true)};
+el('speed').onchange=e=>rate=Number(e.target.value);el('overview').onclick=()=>setView(false,1);el('follow').onclick=()=>setView(true,2.4);el('zoomIn').onclick=()=>setView(true,zoom+.4);el('zoomOut').onclick=()=>setView(zoom-.4>1,zoom-.4);
+el('route').onclick=()=>{showPath=!showPath;buttonState('route',showPath);draw(true)};el('debug').onclick=()=>{debug=!debug;buttonState('debug',debug);draw(true)};
+el('auto').onchange=e=>{sim.auto=e.target.checked;sim.vNext=sim.t+1;draw(true)};el('respond').onchange=e=>{sim.respond=e.target.checked;draw(true)};
+for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>{sim.command(b.dataset.command);draw(true)};
+for(const b of document.querySelectorAll('[data-need]'))b.onclick=()=>{const n=b.dataset.need;sim.needs[n]=96;sim.note('Testimpuls: '+needNames[n]+' erhöht.');draw(true)};
+el('day').onclick=()=>{sim.setClock(540);draw(true)};el('night').onclick=()=>{sim.setClock(1350);draw(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false)});window.addEventListener('resize',resize);if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(canvas.parentElement);
+(async()=>{try{const loaded={};await Promise.all(Object.entries(ASSETS).map(([id,url])=>new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{loaded[id]=im;resolve()};im.onerror=()=>reject(Error('Sprite konnte nicht geladen werden: '+id));im.src=url})));initRenderer((w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a},loaded);ready=true;el('loading').hidden=true;if(window.innerWidth<=740)setView(true,2.4);resize();setPlay(true)}catch(e){el('loading').textContent='Testwelt konnte nicht geladen werden: '+e.message;console.error(e)}})();
+</script></body><script>window.__velaData=[];window.__velaReady=(async()=>{
+        const m=await (await fetch('../../library/manifest.json',{cache:'no-store'})).json()
+        const e=m.editors['elli']
+        if(!location.pathname.endsWith('/'+e.path))throw Error('Neue Version verfügbar. Bitte erneut öffnen.')
+        await Promise.all(e.data.map(async(path,i)=>{
+        const r=await fetch('../../'+path);if(!r.ok)throw Error(path);window.__velaData[i]=await r.json()
+        }))})()</script><script type="module">
+        try{await window.__velaReady;for(const src of document.querySelectorAll('script[type="text/vela"]')){
+        const s=document.createElement('script');s.textContent=src.textContent;document.body.append(s)}}
+        catch(e){document.body.textContent='Bibliothek nicht verfügbar: '+e.message}</script></html>

@@ -1,0 +1,4 @@
+/library/**/*.png binary
+/library/**/*.webp binary
+/library/**/*.json -text
+/editors/**/*.html -text

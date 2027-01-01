@@ -60,6 +60,7 @@ def convert(source,key,folder,entry):
         except ValueError: continue
         if end-m.end()<4096 and m[1] not in ('LIB','ASSETS','META'): continue
         dest='library/metadata' if key=='world' or m[1] in ('META','ASSETS') else 'library/models/'+key
+        if key=='sprites' and m[1]=='CATALOG': dest='library/metadata'
         if key=='world' and m[1]=='LIB':
             update(data,folder)
             entry['count']=len(data['objects'])
@@ -79,12 +80,12 @@ def convert(source,key,folder,entry):
         await Promise.all(e.data.map(async(path,i)=>{
         const r=await fetch('../../'+path);if(!r.ok)throw Error(path);window.__velaData[i]=await r.json()
         }))})()</script>"""%key
-        text=text.replace('<script>',bootstrap+'<script type="text/vela">',1)
+        text=text.replace('<script>','<script type="text/vela">')
         if 'type="text/vela"' not in text: raise ValueError('Skriptstruktur prüfen')
-        text=text.replace('</body>',"""<script type="module">
-        try{await window.__velaReady;const s=document.createElement('script')
-        s.textContent=document.querySelector('script[type="text/vela"]').textContent;document.body.append(s)}
-        catch(e){document.body.textContent='Bibliothek nicht verfügbar: '+e.message}</script></body>""")
+        text=text.replace('</html>',bootstrap+"""<script type="module">
+        try{await window.__velaReady;for(const src of document.querySelectorAll('script[type="text/vela"]')){
+        const s=document.createElement('script');s.textContent=src.textContent;document.body.append(s)}}
+        catch(e){document.body.textContent='Bibliothek nicht verfügbar: '+e.message}</script></html>""")
     entry['path']=asset('editors/'+key,text.encode(),'html')
 def build(folder,partial=False):
     editors={}

@@ -1,31 +1,30 @@
 # Velas Welt
 
-Entwicklungsstand des Makerspace. Der öffentliche Quellcode enthält derzeit die Navigation und Importwerkzeuge. Die aktuellen Originaleditoren und Spielgrafiken fehlen noch. Es gibt keine Freigabe für Pages.
+Gemeinsamer Makerspace mit Figureneditor V035, Elli-Testwelt V011, Objektwerkstatt V027, Welteditor V004 und Spritebibliothek V001.
 
-## Lokaler Aufbau
+## Start
 
-Python ab 3.10, keine externen Pakete. Im Projektstamm ausführen. Unter Windows je nach Installation python statt python3 verwenden.
+Unter Windows Lokal-starten.cmd öffnen, unter Debian im Projektstamm python3 tools/serve.py ausführen. Im Browser http://127.0.0.1:8769/ öffnen. Die Anwendung benötigt nach dem Download keine externe API. Welten über die JSON-Funktionen des Welteditors separat sichern. Der HTTP-Server schreibt keine Weltdaten.
 
-    python3 tools/build.py ../originale
-    python3 tools/serve.py
+## Bibliothek neu bauen
 
-Im Browser http://127.0.0.1:8769/ öffnen. Die Quellen bleiben außerhalb des Repositorys. Der Server stellt nur Startseite, web, editors und library bereit. Für die Navigation ohne Originale genügt der zweite Befehl.
+Python 3.10+ und Pillow installieren. Die sechs Originaldateien in einem separaten, privaten Ordner belassen. Dazu gehören die HTML-Dateien von Vela V035, Elli V011 und der Werkstatt V027 sowie Velas-Welt_V004.zip und beide Spritebibliothek-V001-Pakete für Vela und Elli.
 
-Erwartete Dateinamen im Eingabeordner
+    python tools/import_project.py ../originale
+    python tools/check.py
 
-- Vela_Mesh_Editor_v035.html
-- Elli_Testwelt_V011.html
-- Vela_Objektwerkstatt_V027.html
-- Vela_Welteditor_V004.html
+Für ein neues oder geändertes Objekt das VelaObject-JSON aus der Werkstatt im Originalordner ablegen. Node.js und @napi-rs/canvas müssen für den Exporter verfügbar sein, bei Bedarf NODE_PATH auf das lokale node_modules setzen.
 
-Der Importer erkennt klassische Skripte und große JSON-Konstanten. Er legt Bilder, Tiefenkarten, Kataloge und Skriptfassungen unter SHA-256-Dateinamen ab. Erst am Ende wechselt das Manifest. Der Modus --partial ist ausschließlich für leere Testverzeichnisse vorgesehen. Er kann Module aus dem aktiven Manifest entfernen.
+    python tools/package.py ../originale ../originale/meinObjekt.json
+    python tools/import_project.py ../originale
+    python tools/check.py
 
-## Objektpakete
+Alle aktiven package.json-Dateien bei weiteren Builds behalten. Der Import ersetzt Katalogeinträge anhand der ID. Der Server liefert einen neuen Katalog beim erneuten Öffnen des Editors. Vorher ungesicherte Welten exportieren. Das Manifest wechselt erst am Ende des Imports. Alte Dateien mit anderen Hashes bleiben für bereits geöffnete Seiten erhalten.
 
-Eine Datei pro ID mit Endung .package.json enthält model (VelaObject in cm) und catalog (Weltkatalogeintrag mit id, name, static, tracks, thumb und unveränderten Maß- und Platzierungsdaten). Grafiken als PNG- oder WebP-Daten-URLs einfügen. Alle aktiven Pakete bei jedem Build im Eingabeordner belassen. Gleiche ID ersetzt den Katalogeintrag. Der direkte Export dieses Paketformats aus V027 ist noch offen.
+## Veröffentlichung
 
-## Freigabe
+Vor jedem Upload inhaltliche Freigabe und Browserprüfung durchführen. Nur freigegebene Originale verwenden. tools/check.py --stage nimmt die im Manifest referenzierten Dateien in den Git-Index auf. Keine privaten Quellen oder Welten hinzufügen. GitHub Pages aus main und dem Stammverzeichnis veröffentlichen.
 
-Generierte Dateien sind standardmäßig von Git ausgeschlossen. Vor der Übernahme Inhalte und Referenzen vollständig prüfen, nur benötigte freigegebene Dateien hinzufügen. Keine Quelldateien, persönlichen Daten, Spielstände oder Zugangsdaten einchecken. Ein Filter allein reicht dafür nicht aus. Ausschließlich einen frischen und abgenommenen Build veröffentlichen.
+## Prüfstand
 
-Noch offen sind der Abgleich der aktuellen Originale, die vollständige Spritebibliothek, das bedarfsgesteuerte Laden der Figuren, Modell- und Paketexporte, die Browserabnahme inklusive Kamin, vier Blickwinkeln und Tiefenkarten sowie der Pages-Test. Welten bleiben lokale JSON-Dateien. Der Server bietet keine Schreibschnittstelle.
+Der technische Test prüft Dateihashes, Bildpaare, Winkel und Anker. Er ersetzt keine Sichtprüfung. Figurenpakete und Editormodelle müssen als zusammenpassende Versionen bereitgestellt werden. Elli lädt ihre Animationsdaten beim Öffnen der Testwelt. Ein gemeinsamer Schreibdienst ist nicht enthalten.
