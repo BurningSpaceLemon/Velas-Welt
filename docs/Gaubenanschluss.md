@@ -1,23 +1,14 @@
-# Kurze Wände und Gaubenanschlüsse (V003)
+# Frei montierbare Gauben und halbe Gewächshausgiebel (V005)
+Objektwerkstatt V030, Welteditor V008, Spritebibliothek V004.
 
-Objektwerkstatt V029, Welteditor V006, Spritebibliothek V003.
+## Gewächshaus
+4 halbe verglaste Giebel: linke und rechte Hälfte der vorhandenen ca. 2,10- und 3,20-m-Giebel. Nennbreiten 105,1317 cm bzw. 160 cm, Dachneigung 25°, Höhe der Wandkrone 240 cm. Die Anker sind rasterfreundlich 50 cm (schmal) bzw. 75 cm (breit) links/rechts vom First positioniert. Zwei Hälften im Abstand von 1,00 m bzw. 1,50 m ergeben die gleiche Dachkontur wie der entsprechende volle Giebel.
 
-## Wandmodule
-Alle neuen Wandmodule sind 240 cm hoch. Im Welteditor 25-cm-Raster wählen, damit sich 50-cm-Wände und 1-m-Wände mit mittigen Ankern bündig kombinieren lassen.
+## Einzelgauben
+Die 14 kombinierten Gauben-Dachfelder sind archiviert und fehlen in der Bauauswahl. Auch die älteren Komplettdach-Gauben und bisherigen kurzen Einzelgauben sind archiviert. Alte Welten können weiterhin geladen werden. Für bereits gesetzte V029-Komplettfelder bietet der Inspektor „Gaube aus Dachfeld entfernen“, um das identische normale Dachfeld einzusetzen.
 
-50 cm: Atelier-Außenwand mit Ziegelsockel, Innenwand in Putz, Ziegel und Holz.
-100 cm: Sprossenfenster, Bogenfenster, hohes Fenster, Sprossen- und Bogenfenster mit Blumenkasten.
+Im Welteditor stehen vier neue Einzelgauben bereit: Spitzgaube / Schleppgaube, jeweils groß oder kompakt. Mit Auto-Montage die Dachfläche nahe der Traufe anklicken. Drehrichtung, Dachneigung und Schiefer-/Reetdeckung werden passend zum Hauptdach gewählt. Technisch 20 Varianten (5 Neigungen × 2 Formen × 2 Größen), alle im Objekteditor verfügbar. Die kompakte Größe wird automatisch gewählt, wenn eine große Gaube an der angeklickten Position nicht bis zum First passt. Falls auch die kompakte Gaube nicht passt, weiter Richtung Traufe setzen. Im Instanz-Inspektor lässt sich die Größe wechseln, wenn ausreichend Fläche vorhanden ist. Die Gauben haben beleuchtete Fenster mit Tag-/Nacht-Automatik.
 
-## Gauben
-Die Gauben-Dachfelder sind vollständige 1-m-Mittelfelder und ersetzen jeweils das passende schlichte Mittelfeld. Sie werden an derselben Stelle und auf derselben Wandkrone montiert.
+Die Konstruktion sitzt mit der Fensterfront auf der Dachfläche. Die langen Dachwangen und Dachflächen laufen nach hinten bis zum rechnerischen Schnitt mit der Hauptdachneigung aus. Der Dachanschluss liegt also nicht auf einem vollständigen integrierten Dachmodul. Das Hauptdach wird nicht ausgeschnitten. Automatische Montage ist für die vorhandenen geraden Schiefer- und Reet-Satteldächer vorgesehen (25,17°, 32,07°, 34°, 38,66°, 43,23°); bei Sonderdächern ist manuelle Platzierung möglich. Raster und Koordinaten bleiben unverändert.
 
-| Dach | Spannweite | Typ |
-|---|---|---|
-| Schiefer | 2, 3, 4, 6 m | Spitzgaube / Schleppgaube |
-| Reet | 3, 4, 6 m | Spitzgaube / Schleppgaube |
-
-Im Welteditor das entsprechende vorhandene Mittelfeld auswählen und im Inspektor über „Dachfeld / Gaubenanschluss“ die gewünschte Variante wählen. Auf diese Weise bleiben Anker, Höhe, Dachgruppe und Drehung erhalten. Um 180 Grad drehen für die Gaube auf der anderen Seite. Das Fenster leuchtet bei Dunkelheit automatisch und lässt sich auch manuell schalten.
-
-Die Firsthöhen, Neigungen und Portkoordinaten sind exakt die der jeweiligen schlichten Mittelfelder. Die Gaubenöffnung und Anschlusswangen sind in die Fläche integriert. Die früheren frei platzierbaren Gauben bleiben verfügbar; alte gespeicherte Welten können weiterhin geladen werden. Die neuen Felder sind für die geraden modularen Satteldächer bestimmt, nicht für Glasdächer, Kreuzdächer oder Walmdächer.
-
-Automatisiert geprüft: Objektvalidierung; Sprite-/Tiefenatlas und unbeleuchtete Varianten; exakte Dach-Metadaten; Austausch an gleicher Position; Tag/Nacht; Welt speichern und laden. Alle vier Renderansichten visuell kontrolliert. Ein interaktiver Browsertest auf dem Zielgerät steht aus.
+Automatisiert geprüft: 24 Objektmodelle, vier Ansichten, Farb-/Tiefenatlas, Tag/Nacht, 7 Hauptdächer × 4 Drehungen × 2 Dachseiten × 2 Gaubenformen, Archivkompatibilität, Welt speichern/laden und Wandminimierung. Interaktiver Test auf dem Zielgerät noch offen.

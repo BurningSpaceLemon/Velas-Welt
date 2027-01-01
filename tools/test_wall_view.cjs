@@ -5,7 +5,7 @@ for(let f of [m.editors.world.path])for(let x of fs.readFileSync(f,'utf8').match
 run(fs.readFileSync(m.editors.world.path,'utf8').split('<script type="text/vela">')[1].split('</script>')[0]);
 
 run(`
-assert(LIB.objects.length===356);
+assert(LIB.objects.length===380);
 function putWall(id,assetId,xCm,yCm,yawDeg=0,group='A',zCm=0){objects.set(id,{id,assetId,xCm,yCm,zCm,yawDeg,group,visible:true,level:'architecture'});}
 putWall('a','wallPlaster',300,200);
 putWall('b','wallShort',450,200);
