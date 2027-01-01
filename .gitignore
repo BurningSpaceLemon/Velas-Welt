@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/README.md
+!/index.html
+!/tools/
+!/tools/*.mjs
+!/tools/*.py
+!/web/
+!/web/*.js
+!/web/*.css
+!/web/*.html
+!/library/
+!/library/manifest.json
+!/editors/
+!**/.gitkeep
